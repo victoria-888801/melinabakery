@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melina | Repostería & Panadería de Calidad </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@200;400;600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#FAF9F6', 
+                        accent: '#D97E7E', 
+                        slate: '#1A1A1A',
+                        gold: '#B89664',
+                        cream: '#FDF8F1',
+                        beigeDark: '#F2E8D9',
+                        softRed: '#E68A8A',
+                        deepRed: '#C26D6D',
+                        mochaDark: '#5C4B40'
+                    },
+                    letterSpacing: { ultra: '.25em' },
+                    borderRadius: { '4xl': '25px' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF9F6; color: #1A1A1A; scroll-behavior: smooth; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .nav-glass { background: rgba(250, 249, 246, 0.85); backdrop-filter: blur(15px); border: 1px solid rgba(26, 26, 26, 0.05); }
+
+        .img-container { overflow: hidden; border-radius: 4px; position: relative; background: #eee; }
+        .img-container img { transition: transform 2s cubic-bezier(0.19, 1, 0.22, 1); width: 100%; height: 100%; object-fit: cover; }
+        .img-container:hover img { transform: scale(1.1); }
+        
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        #ai-panel { transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); z-index: 1000; }
+        #ai-panel.active { transform: translateX(0); }
+
+        .admin-body { font-family: 'Quicksand', sans-serif !important; background-color: #FDF8F1 !important; }
+        .card-shadow { box-shadow: 8px 8px 20px #ede4d5, -8px -8px 20px #ffffff; }
+        .sidebar-active { background-color: #E68A8A !important; color: white !important; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .hidden-view { display: none !important; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #E68A8A; border-radius: 10px; }
+    </style>
+</head>
+<body class="selection:bg-accent selection:text-white">
+
+    <div id="web-view">
+        <header class="fixed w-full z-50 pt-6 px-4 flex justify-center">
+            <nav class="nav-glass px-8 py-4 rounded-full flex items-center gap-10 shadow-sm">
+                <a href="#" class="serif text-2xl font-bold italic tracking-tighter">Melina</a>
+                <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-ultra opacity-50">
+                    <a href="#Comida" class="hover:text-accent transition-colors">Comida</a>
+                    <a href="#nosotros" class="hover:text-accent transition-colors">Nosotros</a>
+                    <a href="#contacto" class="hover:text-accent transition-colors">Contacto</a>
+                </div>
+                <button onclick="toggleView('admin-view')" class="bg-slate text-white px-6 py-2 rounded-full text-[9px] font-bold tracking-ultra hover:bg-accent transition-all shadow-md uppercase">SISTEMA</button>
+            </nav>
+        </header>
+
+        <section class="min-h-screen flex items-center px-8 md:px-24 pt-20">
+            <div class="grid grid-cols-12 gap-12 items-center">
+                <div class="col-span-12 md:col-span-7 space-y-8">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-[1px] bg-accent"></span>
+                        <p class="text-[16px] font-bold tracking-ultra uppercase text-accent">Constanza, Rep. Dominicana</p>
+                    </div>
+                    <h1 class="serif text-7xl md:text-[10rem] leading-[0.8] tracking-tighter">Sabor <br><span class="italic font-light text-accent">Artesanal.</span></h1>
+                    <p class="max-w-md text-slate/80 text-lg font-light leading-relaxed">Ubicada en el corazón de Constanza, Melina es el refugio donde la panadería clásica se encuentra con la repostería de autor.</p>
+                </div>
+                <div class="col-span-12 md:col-span-5 floating">
+                    <div class="img-container aspect-[3/4] shadow-2xl rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80" alt="Panadería Melina">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="py-32 px-8 md:px-24 bg-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center mb-20">
+                <div class="relative">
+                    <div class="img-container aspect-[4/5] rounded-2xl shadow-2xl overflow-hidden">
+                        <img src=" https://visitdominicanrepublic.com/wp-content/uploads/2020/07/constanza-valley-mountains-augusto-pen%CC%83a_hero.jpg" alt="Nuestra Historia">
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <span class="text-accent font-extrabold text-[18px] uppercase tracking-widest">Nuestra Esencia</span>
+                    <h2 class="serif text-6xl italic leading-tight text-slate">El secreto está <br>en el origen.</h2>
+                    <p class="text-slate/80 leading-relaxed text-lg">Nuestra historia comienza en las fértiles tierras de Constanza, donde el clima frío y los ingredientes locales nos inspiraron a crear algo único. No solo hacemos pan; horneamos recuerdos.</p>
+                    <p class="text-slate/80 leading-relaxed text-lg">Cada masa es trabajada a mano, respetando los tiempos naturales de fermentación y utilizando mantequilla pura y frutas frescas de los valles vecinos para garantizar la calidad Melina.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-base p-10 rounded-3xl border border-beigeDark hover:shadow-xl transition-all group">
+                    <i class="fa-solid fa-bullseye text-accent text-3xl mb-6"></i>
+                    <h3 class="serif text-2xl mb-4 italic">Misión</h3>
+                    <p class="text-slate/80 text-sm leading-relaxed">Brindar momentos de felicidad a través de la repostería artesanal, utilizando los mejores frutos de Constanza para crear sabores auténticos que honren la tradición dominicana.</p>
+                </div>
+                <div class="bg-base p-10 rounded-3xl border border-beigeDark hover:shadow-xl transition-all group">
+                    <i class="fa-solid fa-eye text-accent text-3xl mb-6"></i>
+                    <h3 class="serif text-2xl mb-4 italic">Visión</h3>
+                    <p class="text-slate/80 text-sm leading-relaxed">Ser la pastelería referente de las montañas, reconocida por nuestra innovación en la repostería de autor y el compromiso inquebrantable con la calidad de nuestros productos locales.</p>
+                </div>
+                <div class="bg-base p-10 rounded-3xl border border-beigeDark hover:shadow-xl transition-all group">
+                    <i class="fa-solid fa-heart text-accent text-3xl mb-6"></i>
+                    <h3 class="serif text-2xl mb-4 italic">Valores</h3>
+                    <p class="text-slate/80 text-sm leading-relaxed">Honestidad en cada ingrediente, pasión por el detalle artesanal, respeto a nuestra tierra y calidez en cada servicio que entregamos a nuestra comunidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="comida" class="py-32 px-8 md:px-24">
+            <div class="text-center mb-20">
+                <h2 class="serif text-6xl italic">Comida</h2>
+                <div class="h-[1px] w-24 bg-accent mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="space-y-6 group">
+                    <div class="img-container aspect-square shadow-xl rounded-xl">
+                        <img src="https://www.shutterstock.com/image-photo/crispy-spanish-churros-chocolate-600nw-2519553045.jpg" alt="Churros">
+                    </div>
+                    <h3 class="serif text-3xl italic group-hover:text-accent transition-colors">El Churro de Oro</h3>
+                    <p class="text-sm text-slate/80 leading-relaxed">Dorado ámbar perfecto, interior tierno y aireado, acompañado de nuestro chocolate espeso tradicional.</p>
+                </div>
+                <div class="space-y-6 group">
+                    <div class="img-container aspect-square shadow-xl rounded-xl">
+                        <img src="https://www.mamaknowsglutenfree.com/wp-content/uploads/2025/05/1Gluten-Free-Tres-Leches-Cake-20.jpg" alt="Tres Leches">
+                    </div>
+                    <h3 class="serif text-3xl italic group-hover:text-accent transition-colors">Tres Leches Definitivo</h3>
+                    <p class="text-sm text-slate/80 leading-relaxed">Saturado en nuestra mezcla secreta de tres leches, coronado con merengue flameado y fresas frescas de Constanza.</p>
+                </div>
+                <div class="space-y-6 group">
+                    <div class="img-container aspect-square shadow-xl rounded-xl">
+                        <img src="https://masasmitierra.cl/wp-content/uploads/2020/11/ArrolladosPresentacion.jpg" alt="Pan de Pollo">
+                    </div>
+                    <h3 class="serif text-3xl italic group-hover:text-accent transition-colors">Bollo de Pollo & Queso</h3>
+                    <p class="text-sm text-slate/80 leading-relaxed">Pan brioche mielado relleno de pollo desmechado en salsa de sofrito dominicano y queso fundido.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contacto" class="bg-slate text-base py-20 px-8 md:px-24 text-center">
+            <div class="max-w-4xl mx-auto space-y-10">
+                <p class="serif text-5xl italic text-white">Melina.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white/80 text-xs uppercase tracking-widest">
+                    <div>
+                        <i class="fa-solid fa-location-dot mb-4 text-accent text-lg"></i>
+                        <p>Calle Principal #12<br>Constanza, Rep. Dom.</p>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone mb-4 text-accent text-lg"></i>
+                        <p>+1 (809) 539-1234<br>WhatsApp disponible</p>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope mb-4 text-accent text-lg"></i>
+                        <p>hola@reposteriamelina.com<br>Pedidos especiales</p>
+                    </div>
+                </div>
+                <div class="pt-10 border-t border-white/5">
+                    <p class="text-[9px] tracking-widest uppercase opacity-40 text-white">© 2026 Repostería Melina — Tradición de Montaña</p>
+                </div>
+            </div>
+        </footer>
+
+        <button onclick="toggleAI()" class="fixed bottom-10 right-10 bg-slate text-white w-16 h-16 rounded-full shadow-2xl z-[100] flex items-center justify-center hover:bg-accent transition-all">
+            <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+        </button>
+
+        <div id="ai-panel" class="fixed top-0 right-0 h-full w-full md:w-[400px] bg-white shadow-[-20px_0_50px_rgba(0,0,0,0.1)] p-10 flex flex-col">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="serif text-3xl italic">Melina IA</h3>
+                <button onclick="toggleAI()" class="text-slate/20 hover:text-accent"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-6 text-sm" id="chat-box">
+                <div class="bg-cream p-5 rounded-2xl rounded-tl-none border border-beigeDark">
+                    Hola, soy tu asistente de Melina. ¿En qué puedo ayudarte con tu orden hoy?
+                </div>
+            </div>
+            <div class="mt-6 flex gap-2">
+                <input type="text" placeholder="Escribe tu duda..." class="flex-1 bg-cream p-4 rounded-2xl outline-none border border-beigeDark text-sm">
+                <button class="bg-slate text-white w-12 h-12 rounded-2xl flex items-center justify-center hover:bg-accent transition-colors">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-view" class="admin-body flex h-screen overflow-hidden hidden-view">
+        <aside class="w-64 bg-white h-full border-r border-beigeDark flex flex-col z-20">
+            <div class="p-8 flex items-center gap-3">
+                <i class="fa-solid fa-cookie-bite text-3xl text-softRed"></i>
+                <h1 class="text-xl font-bold tracking-tight text-mochaDark italic">Melina</h1>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-2">
+                <button id="nav-dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all sidebar-active">
+                    <i class="fa-solid fa-house-chimney w-5"></i> Dashboard
+                </button>
+                <button id="nav-inventario" onclick="switchTab('inventario')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-beigeDark rounded-2xl transition-all">
+                    <i class="fa-solid fa-boxes-stacked w-5"></i> Inventario
+                </button>
+                <button id="nav-clientes" onclick="switchTab('clientes')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-beigeDark rounded-2xl transition-all">
+                    <i class="fa-solid fa-users w-5"></i> Clientes
+                </button>
+                <button id="nav-reportes" onclick="switchTab('reportes')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-beigeDark rounded-2xl transition-all">
+                    <i class="fa-solid fa-file-export w-5"></i> Reportes
+                </button>
+                
+                <button onclick="toggleView('web-view')" class="w-full flex items-center gap-3 px-4 py-3 text-softRed hover:bg-softRed/10 rounded-2xl mt-10 transition-all font-bold">
+                    <i class="fa-solid fa-arrow-left w-5"></i> VOLVER A WEB
+                </button>
+            </nav>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <header class="h-24 flex items-center justify-between px-10 bg-white/50 backdrop-blur-md border-b border-beigeDark">
+                <div>
+                    <h2 id="tabTitle" class="text-2xl font-bold text-mochaDark">Resumen de Ventas</h2>
+                    <p class="text-xs text-gray-400 font-semibold" id="currentDate"></p>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="limpiarSegunPestana()" class="px-5 py-2 text-xs font-bold text-softRed border border-softRed/30 rounded-full hover:bg-softRed hover:text-white transition-all">
+                        Limpiar <span id="textLimpiar">Ventas</span>
+                    </button>
+                    <button id="btnAction" onclick="abrirModal()" class="bg-softRed text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-deepRed transition-all flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-plus"></i> <span id="btnText">Nueva Venta</span>
+                    </button>
+                </div>
+            </header>
+
+            <div id="tab-dashboard" class="tab-content active flex-1 overflow-y-auto p-10 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-4xl card-shadow border-t-4 border-softRed text-center">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Ingresos Totales</p>
+                        <p id="statTotal" class="text-4xl font-bold text-mochaDark mt-2">$0.00</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-4xl card-shadow text-center">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Insumos Críticos</p>
+                        <p id="statCriticos" class="text-4xl font-bold text-deepRed mt-2">0</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-4xl card-shadow text-center">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Top Producto</p>
+                        <p id="statTop" class="text-xl font-bold text-softRed mt-2 italic">Sin datos</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-4 bg-white p-8 rounded-4xl card-shadow flex flex-col items-center">
+                        <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Mix de Productos</h3>
+                        <div class="w-full h-64"><canvas id="mainChart"></canvas></div>
+                    </div>
+                    <div class="lg:col-span-8 bg-white rounded-4xl card-shadow overflow-hidden">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-50"><tr class="text-[10px] text-gray-400 uppercase font-bold tracking-widest"><th class="p-6">Producto</th><th class="p-6">Categoría</th><th class="p-6 text-right">Monto</th></tr></thead>
+                            <tbody id="tablaVentas" class="divide-y divide-beigeDark"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-inventario" class="tab-content flex-1 overflow-y-auto p-10">
+                <div class="bg-white rounded-4xl card-shadow overflow-hidden">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-beigeDark/30"><tr class="text-[10px] text-gray-400 uppercase font-bold tracking-widest"><th class="p-6">Insumo</th><th class="p-6">Stock</th><th class="p-6 text-center">Ajuste</th></tr></thead>
+                        <tbody id="tablaInventario" class="divide-y divide-beigeDark"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-clientes" class="tab-content flex-1 overflow-y-auto p-10 space-y-6">
+                <div class="bg-white p-8 rounded-4xl card-shadow">
+                    <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Nuevo Registro de Cliente</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input id="cliNombre" type="text" class="bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Nombre completo">
+                        <input id="cliTelf" type="text" class="bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Teléfono">
+                        <button onclick="guardarCliente()" class="bg-mochaDark text-white p-4 rounded-2xl font-bold hover:bg-black transition-all">Registrar Cliente</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-4xl card-shadow overflow-hidden">
+                    <table class="w-full text-left text-sm"><thead class="bg-beigeDark/30"><tr><th class="p-6 uppercase text-[10px] font-bold text-gray-400">Cliente</th><th class="p-6 uppercase text-[10px] font-bold text-gray-400">Contacto</th><th class="p-6 text-center uppercase text-[10px] font-bold text-gray-400">Acción</th></tr></thead><tbody id="tablaClientes" class="divide-y divide-beigeDark"></tbody></table>
+                </div>
+            </div>
+
+            <div id="tab-reportes" class="tab-content flex-1 overflow-y-auto p-10">
+                <div class="max-w-2xl mx-auto bg-white p-12 rounded-4xl card-shadow text-center">
+                    <i class="fa-solid fa-file-invoice-dollar text-6xl text-softRed mb-6"></i>
+                    <h3 class="text-2xl font-bold text-mochaDark mb-2">Generar Reporte del Día</h3>
+                    <button onclick="descargarReporte()" class="bg-softRed text-white px-10 py-5 rounded-full font-bold shadow-xl hover:scale-105 transition-all text-lg">Descargar Reporte .TXT</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modalVenta" class="fixed inset-0 bg-mochaDark/60 hidden flex items-center justify-center z-[2000] backdrop-blur-sm p-4">
+        <div class="bg-white p-10 rounded-4xl w-full max-w-md shadow-2xl">
+            <h3 class="text-2xl font-bold text-mochaDark mb-6 italic">Registrar Nueva Venta</h3>
+            <div class="space-y-4">
+                <input id="inProd" type="text" class="w-full bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Producto">
+                <div class="grid grid-cols-2 gap-4">
+                    <select id="inCat" class="bg-cream p-4 rounded-2xl outline-none border border-beigeDark"><option value="Panes">Panadería</option><option value="Dulces">Repostería</option><option value="Bebidas">Bebidas</option></select>
+                    <input id="inPrecio" type="number" class="bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Monto $">
+                </div>
+                <button onclick="procesarVenta()" class="w-full bg-softRed text-white py-4 rounded-2xl font-bold mt-4">Confirmar</button>
+                <button onclick="cerrarModales()" class="w-full text-gray-400 font-bold text-sm">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalInsumo" class="fixed inset-0 bg-mochaDark/60 hidden flex items-center justify-center z-[2000] backdrop-blur-sm p-4">
+        <div class="bg-white p-10 rounded-4xl w-full max-w-md shadow-2xl">
+            <h3 class="text-2xl font-bold text-mochaDark mb-6">Nuevo Insumo</h3>
+            <div class="space-y-4">
+                <input id="insNombre" type="text" class="w-full bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Nombre">
+                <input id="insCant" type="number" class="w-full bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Cantidad">
+                <input id="insUnidad" type="text" class="w-full bg-cream p-4 rounded-2xl outline-none border border-beigeDark" placeholder="Unidad (kg, lb)">
+                <button onclick="procesarInsumo()" class="w-full bg-mochaDark text-white py-4 rounded-2xl font-bold mt-4">Guardar</button>
+                <button onclick="cerrarModales()" class="w-full text-gray-400 font-bold text-sm">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleView(viewId) {
+            document.getElementById('web-view').classList.add('hidden-view');
+            document.getElementById('admin-view').classList.add('hidden-view');
+            document.getElementById(viewId).classList.remove('hidden-view');
+            if(viewId === 'admin-view') initAdmin();
+        }
+
+        function toggleAI() { document.getElementById('ai-panel').classList.toggle('active'); }
+
+        let db_ventas = JSON.parse(localStorage.getItem('melina_ventas')) || [];
+        let db_inventario = JSON.parse(localStorage.getItem('melina_inventario')) || [
+            {nombre: "Harina Trigo", cant: 50, unidad: "kg"},
+            {nombre: "Mantequilla", cant: 3, unidad: "kg"},
+            {nombre: "Fresas Constanza", cant: 12, unidad: "kg"}
+        ];
+        let db_clientes = JSON.parse(localStorage.getItem('melina_clientes')) || [];
+        let chartInstance = null;
+        let currentTab = 'dashboard';
+
+        function initAdmin() {
+            document.getElementById('currentDate').innerText = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+            renderUI();
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('sidebar-active'));
+            document.getElementById('nav-' + tab).classList.add('sidebar-active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            const headerMap = {
+                'dashboard': ['Resumen de Ventas', 'Nueva Venta', 'Ventas'],
+                'inventario': ['Inventario de Insumos', 'Añadir Insumo', 'Inventario'],
+                'clientes': ['Directorio de Clientes', 'Nueva Venta', 'Clientes'],
+                'reportes': ['Generación de Reportes', 'Nueva Venta', 'Ventas']
+            };
+            document.getElementById('tabTitle').innerText = headerMap[tab][0];
+            document.getElementById('btnText').innerText = headerMap[tab][1];
+            document.getElementById('textLimpiar').innerText = headerMap[tab][2];
+            renderUI();
+        }
+
+        function renderUI() {
+            const tbodyV = document.getElementById('tablaVentas');
+            let total = 0; let counts = { Panes: 0, Dulces: 0, Bebidas: 0 }; let freq = {};
+            tbodyV.innerHTML = '';
+            db_ventas.forEach(v => {
+                total += v.precio; counts[v.cat]++; freq[v.nombre] = (freq[v.nombre] || 0) + 1;
+                tbodyV.innerHTML += `<tr><td class="p-6 font-bold">${v.nombre}</td><td class="p-6"><span class="px-3 py-1 bg-beigeDark text-mochaDark text-[10px] font-bold rounded-full">${v.cat}</span></td><td class="p-6 text-right font-bold text-softRed">$${v.precio.toFixed(2)}</td></tr>`;
+            });
+            document.getElementById('statTotal').innerText = `$${total.toFixed(2)}`;
+            document.getElementById('statTop').innerText = Object.keys(freq).reduce((a, b) => freq[a] > freq[b] ? a : b, 'Sin datos');
+            const tbodyI = document.getElementById('tablaInventario');
+            let criticos = 0; tbodyI.innerHTML = '';
+            db_inventario.forEach((ins, idx) => {
+                if(ins.cant < 5) criticos++;
+                tbodyI.innerHTML += `<tr><td class="p-6 font-bold">${ins.nombre}</td><td class="p-6 ${ins.cant < 5 ? 'text-softRed font-bold' : ''}">${ins.cant} ${ins.unidad}</td><td class="p-6 text-center"><button onclick="modStock(${idx}, -1)" class="text-softRed mx-2"><i class="fa-solid fa-minus-circle"></i></button><button onclick="modStock(${idx}, 1)" class="text-mochaDark mx-2"><i class="fa-solid fa-plus-circle"></i></button></td></tr>`;
+            });
+            document.getElementById('statCriticos').innerText = criticos;
+            const tbodyC = document.getElementById('tablaClientes');
+            tbodyC.innerHTML = '';
+            db_clientes.forEach((cli, idx) => {
+                tbodyC.innerHTML += `<tr><td class="p-6 font-bold">${cli.nombre}</td><td class="p-6 text-gray-400">${cli.telf}</td><td class="p-6 text-center"><button onclick="eliminarCliente(${idx})" class="text-red-300"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+            });
+            updateChart(counts);
+            localStorage.setItem('melina_ventas', JSON.stringify(db_ventas));
+            localStorage.setItem('melina_inventario', JSON.stringify(db_inventario));
+            localStorage.setItem('melina_clientes', JSON.stringify(db_clientes));
+        }
+
+        function updateChart(data) {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+            chartInstance = new Chart(ctx, { type: 'doughnut', data: { labels: ['Panes', 'Dulces', 'Bebidas'], datasets: [{ data: [data.Panes, data.Dulces, data.Bebidas], backgroundColor: ['#F2E8D9', '#E68A8A', '#5C4B40'], borderWidth: 0 }] }, options: { cutout: '80%', plugins: { legend: { position: 'bottom' } } } });
+        }
+
+        function abrirModal() { if(currentTab === 'inventario') document.getElementById('modalInsumo').classList.remove('hidden'); else document.getElementById('modalVenta').classList.remove('hidden'); }
+        function cerrarModales() { document.getElementById('modalVenta').classList.add('hidden'); document.getElementById('modalInsumo').classList.add('hidden'); }
+
+        function procesarVenta() {
+            const n = document.getElementById('inProd').value; const p = parseFloat(document.getElementById('inPrecio').value); const c = document.getElementById('inCat').value;
+            if (n && p > 0) { db_ventas.unshift({ nombre: n, precio: p, cat: c }); renderUI(); cerrarModales(); document.getElementById('inProd').value = ''; document.getElementById('inPrecio').value = ''; }
+        }
+
+        function modStock(idx, val) { db_inventario[idx].cant += val; if(db_inventario[idx].cant < 0) db_inventario[idx].cant = 0; renderUI(); }
+        
+        function guardarCliente() {
+            const n = document.getElementById('cliNombre').value; const t = document.getElementById('cliTelf').value;
+            if(n && t) { db_clientes.push({ nombre: n, telf: t }); renderUI(); document.getElementById('cliNombre').value=''; document.getElementById('cliTelf').value=''; }
+        }
+
+        function eliminarCliente(idx) { db_clientes.splice(idx, 1); renderUI(); }
+
+        function descargarReporte() {
+            let contenido = "REPORTE MELINA\n\n";
+            db_ventas.forEach(v => contenido += `${v.nombre} - $${v.precio}\n`);
+            const blob = new Blob([contenido], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'Reporte.txt'; a.click();
+        }
+
+        function limpiarSegunPestana() {
+            if(confirm('¿Limpiar registros?')) {
+                if(currentTab === 'dashboard') db_ventas = [];
+                else if(currentTab === 'inventario') db_inventario = [];
+                else if(currentTab === 'clientes') db_clientes = [];
+                renderUI();
+            }
+        }
+
+        function procesarInsumo() {
+            const n = document.getElementById('insNombre').value; const q = parseInt(document.getElementById('insCant').value); const u = document.getElementById('insUnidad').value;
+            if (n && q >= 0) { db_inventario.push({ nombre: n, cant: q, unidad: u }); renderUI(); cerrarModales(); document.getElementById('insNombre').value = ''; document.getElementById('insCant').value = ''; }
+        }
+    </script>
+</body>
+</html>
